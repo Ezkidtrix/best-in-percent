@@ -15,7 +15,7 @@ static Settings settings;
 class $modify(MyPlayLayer, PlayLayer) {
   void postUpdate(float dt) {
     PlayLayer::postUpdate(dt);
-    if (!settings.enabled || m_percentageLabel || m_isPlatformer || m_isEditor) return;
+    if (!settings.enabled || !m_percentageLabel || m_isPlatformer || m_isEditor) return;
 
     int best = this->m_level->getNormalPercent();
     float percent = utils::numFromString<float>(std::string_view(m_percentageLabel->getString())).unwrapOrDefault();
