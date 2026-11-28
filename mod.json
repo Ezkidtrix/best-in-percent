@@ -8,16 +8,25 @@
 	},
 	"id": "ezkidtrix.best-in-percent",
 	"name": "Best In Percent",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "Ezkidtrix",
-	"description": "Adds '/<best>%' to the percentage label! :)",
+	"description": "Adds your best to the percentage label :)",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
 	"settings": {
 		"enabled": {
 			"type": "bool",
-			"default": true
+			"default": true,
+			"name": "Enable Mod"
+		},
+		"decimals": {
+			"type": "int",
+			"default": 3,
+			"min": 1,
+			"max": 5,
+			"name": "Decimal Places",
+			"description": "How many decimals places are displayed in the percentage label."
 		}
 	}
 }
