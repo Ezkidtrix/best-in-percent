@@ -10,7 +10,7 @@
 	"name": "Best In Percent",
 	"version": "v1.0.0",
 	"developer": "Ezkidtrix",
-	"description": "",
+	"description": "Adds '/<best>%' to the percentage label! :)",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
