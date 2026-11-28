@@ -25,7 +25,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 };
 
 $on_mod(Loaded) {
-  listenForSettingChanges<bool>("enabled", [](bool val) -> {
+  listenForSettingChanges<bool>("enabled", [](bool val) {
     settings.enabled = val;
   });
 }
