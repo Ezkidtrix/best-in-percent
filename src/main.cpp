@@ -15,7 +15,11 @@ static Settings settings;
 class $modify(MyPlayLayer, PlayLayer) {
   void updateProgressbar() {
     PlayLayer::updateProgressbar();
-    if (!settings.enabled || !settings.decimals || !m_percentageLabel || m_isPlatformer || m_isEditor) return;
+    if (
+      !settings.enabled || !settings.decimals || 
+      !m_percentageLabel || !this->getCurrentPercent() ||
+      m_isPlatformer || m_isEditor
+    ) return;
 
     int decimal = std::pow(10, settings.decimals);
     int best = this->m_level->getNormalPercent();
