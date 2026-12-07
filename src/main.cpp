@@ -1,5 +1,5 @@
-#include "Geode/cocos/label_nodes/CCLabelBMFont.h"
-#include "Geode/loader/SettingV3.hpp"
+#include <Geode/cocos/label_nodes/CCLabelBMFont.h>
+#include <Geode/loader/SettingV3.hpp>
 #include <Geode/Geode.hpp>
 #include <Geode/utils/general.hpp>
 #include <Geode/modify/PlayLayer.hpp>
@@ -8,22 +8,20 @@ using namespace geode::prelude;
 
 struct Settings {
   bool enabled = true;
-  int decimals = 3;
+  bool practice = true;
 };
 static Settings settings;
 
 class $modify(MyPlayLayer, PlayLayer) {
   void updateProgressbar() {
     PlayLayer::updateProgressbar();
-    if (
-      !settings.enabled || !settings.decimals || 
-      !m_percentageLabel || !this->getCurrentPercent() ||
-      m_isPlatformer || m_isEditor
-    ) return;
+    if (!settings.enabled || !m_level || !m_percentageLabel || m_isPlatformer || m_isEditor) return;
 
-    int decimal = std::pow(10, settings.decimals);
-    int best = this->m_level->getNormalPercent();
-    float percent = floor(this->getCurrentPercent() * decimal) / decimal;
+    std::string percent = m_percentageLabel->getString();
+    if (!percent.empty() && percent.back() == '%') percent.pop_back();
+
+    int best = m_level->getNormalPercent();
+    if (m_isPracticeMode && settings.practice) best = m_level->m_practicePercent;
 
     m_percentageLabel->setString(fmt::format("{} / {}%", percent, best).c_str());
   }
@@ -34,7 +32,7 @@ $on_mod(Loaded) {
     settings.enabled = val;
   });
 
-  listenForSettingChanges<int>("decimals", [](int val) {
-    settings.decimals = val;
+  listenForSettingChanges<bool>("practice", [](bool val) {
+    settings.practice = val;
   });
 }

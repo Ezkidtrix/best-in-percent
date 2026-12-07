@@ -8,7 +8,7 @@
 	},
 	"id": "ezkidtrix.best-in-percent",
 	"name": "Best In Percent",
-	"version": "v1.0.2",
+	"version": "v1.0.3",
 	"developer": "Ezkidtrix",
 	"description": "Adds your best to the percentage label :)",
 	"dependencies": {
@@ -20,13 +20,11 @@
 			"default": true,
 			"name": "Enable Mod"
 		},
-		"decimals": {
-			"type": "int",
-			"default": 3,
-			"min": 1,
-			"max": 5,
-			"name": "Decimal Places",
-			"description": "How many decimals places are displayed in the percentage label."
+		"practice": {
+			"type": "bool",
+			"default": true,
+			"name": "Show Practice Best",
+			"description": "Show your practice mode best when practice mode is enabled."
 		}
 	}
 }
